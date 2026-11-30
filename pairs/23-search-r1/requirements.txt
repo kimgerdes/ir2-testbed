@@ -1,0 +1,4 @@
+-r ../../requirements.txt
+transformers>=4.46.3
+torch>=2.2.0
+huggingface-hub>=0.26.2
