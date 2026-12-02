@@ -1,0 +1,54 @@
+Mon 23:01  PyTorch sees no CUDA GPU: update the NVIDIA driver, then run again
+Mon 23:12  Python: C:\Users\Asus\anaconda3\python.exe
+Mon 23:12  installing PyTorch cu128 (about 2.5 GB, a few silent minutes)
+Mon 23:17  installing packages (a few silent minutes)
+Mon 23:19  PyTorch does not load or sees no GPU (error above). Fix: newest VC++ runtime, python.org Python 3.12 (not Anaconda), NVIDIA driver; then delete .venv and run again
+Mon 23:28  Python: C:\Users\Asus\anaconda3\envs\selfrag\python.exe
+Mon 23:28  installing PyTorch cu128 (about 2.5 GB, a few silent minutes)
+Mon 23:31  installing packages (a few silent minutes)
+Mon 23:34  GPU: NVIDIA GeForce RTX 4050 Laptop GPU. Each step writes to pairs\19-self-rag\logs; this window only shows when a step starts and ends.
+Mon 23:34  start   reranker-top20
+Tue 06:59  done    reranker-top20
+Tue 06:59  pushed  reranker-top20
+Tue 06:59  start   score-top20
+Tue 06:59  done    score-top20
+Tue 06:59  pushed  score-top20
+Tue 06:59  start   popqa
+Tue 07:00  FAILED  popqa (exit 1), see pairs\19-self-rag\logs\popqa.err
+Tue 07:00  pushed  popqa
+Tue 07:00  start   reranker-top100
+Tue 11:52  Python: C:\Users\Asus\anaconda3\envs\selfrag\python.exe
+Tue 11:52  installing packages (a few silent minutes)
+Tue 11:53  GPU: NVIDIA GeForce RTX 4050 Laptop GPU. Each step writes to C:\Users\Asus\ir2\ir2-testbed\pairs\19-self-rag\logs; this window shows its latest progress line every minute.
+Tue 11:53  start   popqa-100
+Tue 12:27  done    popqa-100
+Tue 12:27  not pushed, results stay in pairs\19-self-rag
+Tue 12:27  start   popqa-200
+Tue 12:59  done    popqa-200
+Tue 12:59  not pushed, results stay in pairs\19-self-rag
+Tue 12:59  start   popqa-300
+Tue 13:32  done    popqa-300
+Tue 13:32  not pushed, results stay in pairs\19-self-rag
+Tue 13:32  start   asqa-100
+Tue 14:13  done    asqa-100
+Tue 14:13  not pushed, results stay in pairs\19-self-rag
+Tue 14:13  start   examples
+Tue 14:27  done    examples
+Tue 14:27  not pushed, results stay in pairs\19-self-rag
+Tue 14:27  start   asqa-200
+Tue 15:12  done    asqa-200
+Tue 15:12  pushed  asqa-200
+Tue 15:12  start   asqa-300
+Tue 15:52  done    asqa-300
+Tue 15:52  pushed  asqa-300
+Tue 15:52  start   popqa-400
+Tue 16:27  done    popqa-400
+Tue 16:27  not pushed, results stay in pairs\19-self-rag
+Tue 16:27  start   popqa-500
+Tue 16:59  done    popqa-500
+Tue 16:59  not pushed, results stay in pairs\19-self-rag
+Tue 16:59  start   popqa-600
+Tue 17:13  Python: C:\Users\Asus\anaconda3\envs\selfrag\python.exe
+Tue 17:13  installing packages (a few silent minutes)
+Tue 17:14  GPU: NVIDIA GeForce RTX 4050 Laptop GPU. Each step writes to C:\Users\Asus\ir2\ir2-testbed\pairs\19-self-rag\logs; this window shows its latest progress line every minute.
+Tue 17:14  start   popqa-600

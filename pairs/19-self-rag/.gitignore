@@ -1,0 +1,6 @@
+runs/
+self-rag/
+ALCE/
+asqa_eval_gtr_top100.json
+__pycache__/
+.ipynb_checkpoints/
