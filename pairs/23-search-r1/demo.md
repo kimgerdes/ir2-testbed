@@ -49,4 +49,4 @@ Then open `http://127.0.0.1:8000/` in a browser:
   ```sh
   python3 pairs/23-search-r1/demo.py serve --fixture --port 8000
   ```
-- **2-minute fallback screen recording**: *(To be recorded and linked prior to Friday Dec 4 presentation: `<recording-link-placeholder>`)*
+- **Cached live presets fallback**: All four verified SciFact classroom cases (`1266`, `1395`, `1344`, `1132`) load instantaneously in live mode from the precomputed baseline caches and official `runs/` + `traces/` without requiring live GPU/network access; the offline `--fixture` server above serves as an additional zero-dependency fallback.
