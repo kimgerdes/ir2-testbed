@@ -25,6 +25,14 @@ BASELINES = ("bm25", "minilm", "bge", "rrf", "ce")
 METHODS = (*BASELINES, "search-r1")
 SCORE_TYPES = {"bm25": "BM25", "minilm": "cosine", "bge": "cosine",
                "rrf": "RRF", "ce": "cross-encoder", "search-r1": "RRF"}
+LIVE_PRESETS = {
+    "scifact": [
+        ("1266", "Hero #1 · Rank 2→1 (+0.369)"),
+        ("1395", "Hero #2 · Rank 69→10 (+0.289)"),
+        ("1344", "Failure · Drift Rank 2→7 (-0.298)"),
+        ("1132", "Backup wildcard · Rank 6→3 (+0.088)"),
+    ],
+}
 LOG = logging.getLogger(__name__)
 
 
@@ -136,15 +144,33 @@ class LiveResources:
         self._load("data", lambda: tb.load(dataset))
         if "data" not in self.resources:
             return
-        self.corpus, self.queries, self.qrels = self.resources.pop("data")
+        self.corpus, raw_queries, self.qrels = self.resources.pop("data")
+        preset_specs = [(q, lbl) for q, lbl in LIVE_PRESETS.get(dataset, []) if q in raw_queries]
+        self.presets = [dict(dataset=dataset, qid=q, text=raw_queries[q], label=lbl) for q, lbl in preset_specs]
+        preset_qids = [q for q, _ in preset_specs]
+        self.queries = {q: raw_queries[q] for q in preset_qids}
+        self.queries.update((q, t) for q, t in raw_queries.items() if q not in self.queries)
         self.ids = list(self.corpus)
         self.texts = dict(zip(self.ids, tb.doc_texts(self.corpus)))
         self._load("bm25", lambda: BM25Retriever(self.corpus))
         for system in BASELINES:
             if (tb.BASE_RUNS / dataset / f"{system}.json").is_file():
-                self._load("cache/" + system, lambda: tb.baseline_run(dataset, system))
+                self._load("cache/" + system, lambda s=system: tb.baseline_run(dataset, s))
             else:
                 self.unavailable["cache/" + system] = f"Run prepare --datasets {dataset} --systems {system}."
+        run_file = PAIR / "runs" / f"{dataset}.json"
+        trace_file = PAIR / "traces" / f"{dataset}.jsonl"
+        if run_file.is_file() and trace_file.is_file():
+            def _load_official_sr1():
+                runs = json.loads(run_file.read_text(encoding="utf-8"))
+                traces = {}
+                with trace_file.open(encoding="utf-8") as fh:
+                    for line in fh:
+                        if line.strip():
+                            rec = json.loads(line)
+                            traces[rec["qid"]] = rec
+                return runs, traces
+            self._load("cache/search-r1", _load_official_sr1)
 
         def dense(model_id):
             from sentence_transformers import SentenceTransformer
@@ -181,6 +207,14 @@ class LiveResources:
 
     def run(self, method, text, qid):
         if method == "search-r1":
+            if qid is not None and "cache/search-r1" in self.resources:
+                runs, traces = self.resources["cache/search-r1"]
+                if qid in runs and qid in traces:
+                    tr = traces[qid]
+                    events = tr.get("events", [])
+                    fused = any(e.get("action") == "search" and e.get("status") == "ok" for e in events)
+                    return MethodRun(runs[qid], "RRF" if fused else "BM25", "cached official run",
+                                     events, tr.get("answer"), tr.get("stop_reason"))
             return _agent_run(text, self.get("bm25"), self.get(method), self.config)
         if qid is not None:
             cache = self.get("cache/" + method)
@@ -225,7 +259,7 @@ class DemoEngine:
     def live(cls, dataset="scifact", model=MODEL_ID, device="auto", config=None):
         if dataset not in DATASETS:
             raise ValueError("Unknown live dataset")
-        return cls(LiveResources(dataset, model, device, config or AgentConfig()))
+        return cls(LiveResources(dataset, model, device, config or AgentConfig(max_new_tokens=256, temperature=0.0)))
 
     def status(self):
         r = self.resources

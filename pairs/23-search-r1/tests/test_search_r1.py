@@ -272,8 +272,8 @@ class BM25Tests(unittest.TestCase):
 
 class TransformersBackendTests(unittest.TestCase):
     def test_only_the_exact_remote_model_and_revision_are_accepted(self):
-        self.assertEqual(MODEL_ID, "PeterJinGo/SearchR1-nq_hotpotqa_train-qwen2.5-3b-em-ppo-v0.2")
-        self.assertEqual(MODEL_REVISION, "1f8407f4b3723c8934e6ef4df0d9dea5391b9d59")
+        self.assertEqual(MODEL_ID, "PeterJinGo/SearchR1-nq_hotpotqa_train-qwen2.5-3b-it-em-ppo")
+        self.assertEqual(MODEL_REVISION, "67abf217620edc20058d2570f74775d3a690a9b7")
         backend = TransformersBackend()
         self.assertEqual(backend.provenance, "live")
         with self.assertRaisesRegex(ValueError, "revision"):
@@ -281,16 +281,16 @@ class TransformersBackendTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "snapshot"):
             TransformersBackend(model="another/model")
 
-    def test_chat_template_switch_defaults_to_raw_prompt_for_the_base_checkpoint(self):
-        from search_r1 import INSTRUCT_MODEL_ID, INSTRUCT_MODEL_REVISION
+    def test_chat_template_switch_defaults_to_chat_for_instruct_and_raw_for_base(self):
+        from search_r1 import BASE_MODEL_ID, BASE_MODEL_REVISION
 
-        self.assertFalse(TransformersBackend().use_chat_template())
-        self.assertTrue(TransformersBackend(chat_template="on").use_chat_template())
-        instruct = TransformersBackend(INSTRUCT_MODEL_ID, INSTRUCT_MODEL_REVISION)
-        self.assertTrue(instruct.use_chat_template())
-        self.assertFalse(TransformersBackend(INSTRUCT_MODEL_ID, INSTRUCT_MODEL_REVISION, chat_template="off").use_chat_template())
+        self.assertTrue(TransformersBackend().use_chat_template())
+        self.assertFalse(TransformersBackend(chat_template="off").use_chat_template())
+        base = TransformersBackend(BASE_MODEL_ID, BASE_MODEL_REVISION)
+        self.assertFalse(base.use_chat_template())
+        self.assertTrue(TransformersBackend(BASE_MODEL_ID, BASE_MODEL_REVISION, chat_template="on").use_chat_template())
         with self.assertRaisesRegex(ValueError, "revision"):
-            TransformersBackend(INSTRUCT_MODEL_ID, MODEL_REVISION)
+            TransformersBackend(BASE_MODEL_ID, MODEL_REVISION)
         with self.assertRaisesRegex(ValueError, "chat_template"):
             TransformersBackend(chat_template="maybe")
 

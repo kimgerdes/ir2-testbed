@@ -11,12 +11,14 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Protocol
 
-MODEL_ID = "PeterJinGo/SearchR1-nq_hotpotqa_train-qwen2.5-3b-em-ppo-v0.2"
-MODEL_REVISION = "1f8407f4b3723c8934e6ef4df0d9dea5391b9d59"
-# Optional official Instruct checkpoint (same family), selectable for the Colab protocol diagnosis.
-INSTRUCT_MODEL_ID = "PeterJinGo/SearchR1-nq_hotpotqa_train-qwen2.5-3b-it-em-ppo"
-INSTRUCT_MODEL_REVISION = "67abf217620edc20058d2570f74775d3a690a9b7"
-KNOWN_MODELS = {MODEL_ID: MODEL_REVISION, INSTRUCT_MODEL_ID: INSTRUCT_MODEL_REVISION}
+MODEL_ID = "PeterJinGo/SearchR1-nq_hotpotqa_train-qwen2.5-3b-it-em-ppo"
+MODEL_REVISION = "67abf217620edc20058d2570f74775d3a690a9b7"
+# Base v0.2 checkpoint kept whitelisted for protocol diagnosis comparisons.
+BASE_MODEL_ID = "PeterJinGo/SearchR1-nq_hotpotqa_train-qwen2.5-3b-em-ppo-v0.2"
+BASE_MODEL_REVISION = "1f8407f4b3723c8934e6ef4df0d9dea5391b9d59"
+INSTRUCT_MODEL_ID = MODEL_ID
+INSTRUCT_MODEL_REVISION = MODEL_REVISION
+KNOWN_MODELS = {MODEL_ID: MODEL_REVISION, BASE_MODEL_ID: BASE_MODEL_REVISION}
 ACTION_RE = re.compile(r"<(search|answer)>(.*?)</\1>", re.DOTALL)
 STOP_STRINGS = ("</search>", "</answer>")
 STOP_RE = re.compile("|".join(map(re.escape, STOP_STRINGS)))

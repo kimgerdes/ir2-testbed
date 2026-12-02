@@ -102,6 +102,9 @@ function start() {
       const li = document.createElement("li");
       li.value = event.step;
       li.append(node("strong", event.action + " · " + event.status), node("p", event.value));
+      const rawText = event.generation?.text ?? "";
+      const thinkText = rawText.replace(/<(search|answer)>[\s\S]*$/i, "").replace(/<\/?think[\]>]/gi, "").replace(/\[\/?think\]/gi, "").trim();
+      if (thinkText) li.append(node("p", "Think: " + thinkText, "think-box"));
       if (event.document_ids?.length) li.append(node("p", "Retrieved: " + event.document_ids.join(", "), "doc-meta"));
       if (event.observation) {
         const detail = document.createElement("details");
@@ -192,6 +195,31 @@ function start() {
       for (const query of server.queries) {
         queries.set(query.qid, query.text);
         qid.add(option(query.qid, (presets.get(query.qid) ?? query.qid) + " · " + query.text));
+      }
+      const presetBar = byId("preset-bar");
+      if (presetBar && server.presets.length) {
+        presetBar.replaceChildren(node("span", "Quick cases:", "preset-label"));
+        for (const preset of server.presets) {
+          const btn = node("button", preset.label, "preset-btn");
+          btn.type = "button";
+          btn.addEventListener("click", () => {
+            mode.value = "benchmark";
+            modeChanged();
+            qid.value = preset.qid;
+            void run();
+          });
+          presetBar.append(btn);
+        }
+        const wild = node("button", "Live Audience Wildcard (Free text)", "preset-btn wildcard");
+        wild.type = "button";
+        wild.addEventListener("click", () => {
+          mode.value = "free_text";
+          modeChanged();
+          input.value = "";
+          input.focus();
+        });
+        presetBar.append(wild);
+        presetBar.hidden = false;
       }
       const resources = Object.entries(server.unavailable);
       if (resources.length) {
