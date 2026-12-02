@@ -1,0 +1,11 @@
+fatal: destination path 'self-rag' already exists and is not an empty directory.
+C:\Users\Asus\anaconda3\envs\selfrag\Lib\site-packages\IPython\core\interactiveshell.py:2748: UserWarning: You executed the system command !pip which may not work as expected. Try the IPython magic %pip instead.
+  warnings.warn(
+W1201 17:14:24.864000 22764 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1201 17:14:28.344000 22764 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|##########| 291/291 [00:23<00:00, 12.52it/s]
+PopQA:  84%|########  | 502/600 [00:00<?, ?it/s]PopQA:  84%|########  | 505/600 [01:10<37:23, 23.61s/it]PopQA:  84%|########  | 505/600 [01:29<37:23, 23.61s/it]PopQA:  85%|########  | 509/600 [02:13<27:52, 18.38s/it]PopQA:  85%|########  | 509/600 [02:29<27:52, 18.38s/it]PopQA:  86%|########  | 513/600 [03:36<28:15, 19.48s/it]PopQA:  86%|########  | 513/600 [03:49<28:15, 19.48s/it]PopQA:  86%|########  | 514/600 [04:18<30:50, 21.52s/it]
+
+KeyboardInterrupt
+

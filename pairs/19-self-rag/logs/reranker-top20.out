@@ -1,0 +1,18 @@
+
+scifact: 300 queries, BM25 top-20 reranked by each system, nDCG@10 vs ce on the same top-20
+  bm25         0.676  -0.014 [-0.0369, 0.0088] p=0.221
+  ce           0.690  +0.000  p=nan
+  isrel        0.697  +0.007 [-0.0208, 0.034] p=0.639
+  issup        0.707  +0.016 [-0.01, 0.0427] p=0.23
+  isrel+issup  0.710  +0.020 [-0.0052, 0.0458] p=0.128
+  hero (+1.00): 70  Activation of PPM1D suppresses p53 function.
+  failure (-1.00): 3  1,000 genomes project enables mapping of genetic sequence variation consisting of rare variants with larger penetrance effects than common variants.
+
+nfcorpus: 323 queries, BM25 top-20 reranked by each system, nDCG@10 vs ce on the same top-20
+  bm25         0.321  -0.021 [-0.0308, -0.011] p=5.32e-05
+  ce           0.341  +0.000  p=nan
+  isrel        0.319  -0.022 [-0.0343, -0.0108] p=0.000247
+  issup        0.288  -0.053 [-0.0676, -0.0393] p=1.39e-12
+  isrel+issup  0.310  -0.032 [-0.0441, -0.0197] p=5e-07
+  hero (+0.39): PLAIN-2830  Neurobiology of Artificial Sweeteners
+  failure (-0.61): PLAIN-2081  shelf life
