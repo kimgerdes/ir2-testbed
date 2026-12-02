@@ -136,8 +136,9 @@ class FixtureResources:
 class LiveResources:
     provenance = "live"
 
-    def __init__(self, dataset, model, device, config):
+    def __init__(self, dataset, model, device, config, *, lazy_model=False):
         self.dataset, self.config = dataset, config
+        self._model_spec = (model, device)
         self.presets, self.queries, self.unavailable = [], {}, {}
         self.resources = {}
         tb = _testbed()
@@ -191,7 +192,8 @@ class LiveResources:
         self._load("minilm", lambda: dense("all-MiniLM-L6-v2"))
         self._load("bge", lambda: dense("BAAI/bge-small-en-v1.5"))
         self._load("ce", cross_encoder)
-        self._load("search-r1", agent)
+        if not lazy_model:
+            self._load("search-r1", agent)
 
     def _load(self, name, load):
         try:
@@ -215,6 +217,13 @@ class LiveResources:
                     fused = any(e.get("action") == "search" and e.get("status") == "ok" for e in events)
                     return MethodRun(runs[qid], "RRF" if fused else "BM25", "cached official run",
                                      events, tr.get("answer"), tr.get("stop_reason"))
+            if "search-r1" not in self.resources and "search-r1" not in self.unavailable and hasattr(self, "_model_spec"):
+                model, device = self._model_spec
+                def _lazy_agent():
+                    backend = TransformersBackend(model=model, revision=MODEL_REVISION, device=device)
+                    backend.load()
+                    return backend
+                self._load("search-r1", _lazy_agent)
             return _agent_run(text, self.get("bm25"), self.get(method), self.config)
         if qid is not None:
             cache = self.get("cache/" + method)
@@ -256,10 +265,11 @@ class DemoEngine:
         return cls(FixtureResources())
 
     @classmethod
-    def live(cls, dataset="scifact", model=MODEL_ID, device="auto", config=None):
+    def live(cls, dataset="scifact", model=MODEL_ID, device="auto", config=None, *, lazy_model=False):
         if dataset not in DATASETS:
             raise ValueError("Unknown live dataset")
-        return cls(LiveResources(dataset, model, device, config or AgentConfig(max_new_tokens=256, temperature=0.0)))
+        return cls(LiveResources(dataset, model, device, config or AgentConfig(max_new_tokens=256, temperature=0.0),
+                                 lazy_model=lazy_model))
 
     def status(self):
         r = self.resources
@@ -438,11 +448,14 @@ def main(argv=None):
     serve.add_argument("--model", default=MODEL_ID)
     serve.add_argument("--device", choices=["auto", "cuda", "mps", "cpu"], default="auto")
     serve.add_argument("--port", type=int, default=8000)
+    serve.add_argument("--lazy-model", action="store_true", help="defer loading Search-R1 weights until an uncached query runs")
     args = parser.parse_args(argv)
     if args.command == "prepare":
         prepare(args.datasets, args.systems)
         return
-    engine = DemoEngine.fixture() if args.fixture else DemoEngine.live(args.dataset, args.model, args.device)
+    engine = DemoEngine.fixture() if args.fixture else DemoEngine.live(
+        args.dataset, args.model, args.device, lazy_model=args.lazy_model
+    )
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler_for(engine)) as server:
         print(f"{engine.provenance} demo at http://127.0.0.1:{server.server_port}/", flush=True)
         try:
