@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+  <title>Search-R1 · Retrieval testbed</title>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <div class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>Search-R1</h1><span class="subtitle">Retrieval testbed</span></div>
+      <strong id="provenance">Connecting…</strong>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="resource-status" hidden></p>
+    <div id="preset-bar" class="preset-bar" hidden aria-label="Classroom demo presets"></div>
+    <form id="search-form">
+      <div class="field"><label for="dataset">Dataset</label><select id="dataset" required></select></div>
+      <div class="field"><label for="mode">Query mode</label><select id="mode"><option value="benchmark">Benchmark query</option><option value="free_text">Free text</option></select></div>
+      <div class="field" id="preset-field"><label for="qid">Query</label><select id="qid" required></select></div>
+      <div class="field" id="text-field" hidden><label for="query-text">Your query · No qrels</label><input id="query-text" type="text" placeholder="Enter a retrieval question" disabled required aria-describedby="query-note"></div>
+      <button type="submit" id="run" disabled>Run comparison <span aria-hidden="true">→</span></button>
+    </form>
+    <section aria-labelledby="question">
+      <p class="eyebrow" id="query-id">Query</p>
+      <h2 id="question">Select a query to compare.</h2>
+      <p id="query-note"></p>
+      <div class="section-head"><h3>Method summary</h3><p id="live-status" role="status" aria-live="polite">Connecting to the server…</p></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable method summary">
+        <table id="metrics" aria-label="Per-query method metrics and provenance">
+          <thead><tr><th scope="col">Method</th><th scope="col">nDCG@10</th><th scope="col">Recall@10</th><th scope="col">Recall@100</th><th scope="col">Latency</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+          <tbody id="method-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <details id="trace"><summary>Search-R1 trace <span id="trace-count"></span></summary><div id="trace-content"></div></details>
+    <section aria-labelledby="rankings-heading">
+      <div class="section-head"><h3 id="rankings-heading">Ranked documents</h3><div class="compare-control"><label for="baseline">Compare with</label><select id="baseline"></select></div></div>
+      <div class="panels">
+        <article class="ranking agent" aria-labelledby="agent-heading"><h4 id="agent-heading">Search-R1</h4><p class="rank-note" id="agent-note"></p><ol id="agent-ranking"></ol></article>
+        <article class="ranking" aria-labelledby="baseline-heading"><h4 id="baseline-heading">BM25</h4><p class="rank-note" id="baseline-note"></p><ol id="baseline-ranking"></ol></article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

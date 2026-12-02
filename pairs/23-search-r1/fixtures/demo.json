@@ -1,0 +1,58 @@
+{
+  "dataset": "fixture",
+  "description": "Synthetic rehearsal records. Scores and scripted actions illustrate the interface. No benchmark judgments or model timings.",
+  "corpus": {
+    "storage": {"title": "A mountain lake as a battery", "text": "Pumped storage moves water uphill when supply is abundant and releases it through turbines when demand returns."},
+    "solar": {"title": "A rooftop array after sunset", "text": "Photovoltaic output follows sunlight. A neighborhood can draw on its separate reservoir of stored energy at night."},
+    "hydro": {"title": "Power from a river", "text": "A run-of-river turbine follows the natural flow. Its limited reservoir reduces its ability to shift generation between hours."},
+    "seeds": {"title": "Seeds on a forest floor", "text": "In this example, the seeds remain dormant until the surrounding soil warms and moisture reaches the seed coat."},
+    "canopy": {"title": "Light beneath the canopy", "text": "Tall crowns shade seedlings. Gaps in the canopy allow sunlight to reach the understory."},
+    "soil": {"title": "Reading a soil thermometer", "text": "Soil temperature varies with depth and time of day. Compare readings from the same depth to track seasonal warming."},
+    "route": {"title": "A quieter walk to school", "text": "The recorded walking route follows a residential lane beside a park, farther from the main traffic corridor."},
+    "traffic": {"title": "Measuring street noise", "text": "Two samples taken at the same hour compare traffic noise on the main road and on a parallel residential lane."},
+    "trees": {"title": "Street trees along an avenue", "text": "A survey along the main avenue records the species, height and spacing of trees."}
+  },
+  "presets": [
+    {
+      "label": "Hero rehearsal", "qid": "fixture-hero", "text": "How can solar power serve demand after sunset?",
+      "runs": {
+        "bm25": {"solar": 4.8, "hydro": 2.1, "storage": 1.2},
+        "minilm": {"storage": 0.78, "solar": 0.72, "hydro": 0.45},
+        "bge": {"storage": 0.84, "solar": 0.8, "hydro": 0.62},
+        "rrf": {"solar": 0.0325225, "storage": 0.0322665, "hydro": 0.032002},
+        "ce": {"storage": 6.2, "solar": 4.5, "hydro": -1.3}
+      },
+      "searches": {
+        "pumped storage for evening electricity": {"storage": 7.1, "hydro": 3.2, "solar": 0.8},
+        "pumped storage solar demand after dark": {"storage": 6.8, "solar": 3.0, "hydro": 1.2}
+      },
+      "script": ["<search>pumped storage for evening electricity</search>", "<search>pumped storage solar demand after dark</search>", "<answer>Stored energy can meet demand after sunset.</answer>"]
+    },
+    {
+      "label": "Failure rehearsal", "qid": "fixture-failure", "text": "What cues wake dormant seeds on a forest floor?",
+      "runs": {
+        "bm25": {"seeds": 5.4, "canopy": 2.0, "soil": 1.1},
+        "minilm": {"seeds": 0.82, "soil": 0.64, "canopy": 0.56},
+        "bge": {"seeds": 0.86, "canopy": 0.63, "soil": 0.61},
+        "rrf": {"seeds": 0.0327869, "canopy": 0.032002, "soil": 0.032002},
+        "ce": {"seeds": 6.8, "soil": 0.4, "canopy": -1.0}
+      },
+      "searches": {
+        "tree canopy sunlight gaps": {"canopy": 7.0, "soil": 1.3, "seeds": 0.7}
+      },
+      "script": ["<search>tree canopy sunlight gaps</search>", "<search>tree canopy sunlight gaps</search>", "<answer>Gaps in the canopy can increase light.</answer>"]
+    },
+    {
+      "label": "Backup wildcard", "qid": "fixture-wildcard", "text": "Which walking route avoids the main traffic corridor?",
+      "runs": {
+        "bm25": {"route": 5.8, "traffic": 3.2, "trees": 1.0},
+        "minilm": {"route": 0.79, "traffic": 0.65, "trees": 0.44},
+        "bge": {"route": 0.88, "traffic": 0.73, "trees": 0.55},
+        "rrf": {"route": 0.0327869, "traffic": 0.0322581, "trees": 0.031746},
+        "ce": {"route": 5.8, "traffic": 1.1, "trees": -2.0}
+      },
+      "searches": {"quiet residential lane beside park": {"route": 6.7, "traffic": 2.4, "trees": 1.5}},
+      "script": ["<search>quiet residential lane beside park</search>", "<answer>The residential lane beside the park.</answer>"]
+    }
+  ]
+}
