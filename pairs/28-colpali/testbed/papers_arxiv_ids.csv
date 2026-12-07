@@ -1,0 +1,15 @@
+paper_id,arxiv_id,title,abs_url,pdf_url
+paper_01,2104.08821v4,"SimCSE: Simple Contrastive Learning of Sentence Embeddings",https://arxiv.org/abs/2104.08821v4,https://arxiv.org/pdf/2104.08821v4.pdf
+paper_02,2107.05720v1,"SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking",https://arxiv.org/abs/2107.05720v1,https://arxiv.org/pdf/2107.05720v1.pdf
+paper_03,2202.06991v3,"Transformer Memory as a Differentiable Search Index (DSI)",https://arxiv.org/abs/2202.06991v3,https://arxiv.org/pdf/2202.06991v3.pdf
+paper_04,2112.07577v3,"GPL: Generative Pseudo Labeling for Unsupervised Domain Adaptation of Dense Retrieval",https://arxiv.org/abs/2112.07577v3,https://arxiv.org/pdf/2112.07577v3.pdf
+paper_05,2304.09542v3,"Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents (RankGPT)",https://arxiv.org/abs/2304.09542v3,https://arxiv.org/pdf/2304.09542v3.pdf
+paper_06,2312.06648v3,"Dense X Retrieval: What Retrieval Granularity Should We Use?",https://arxiv.org/abs/2312.06648v3,https://arxiv.org/pdf/2312.06648v3.pdf
+paper_07,2310.11511v1,"Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",https://arxiv.org/abs/2310.11511v1,https://arxiv.org/pdf/2310.11511v1.pdf
+paper_08,2401.18059v1,"RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",https://arxiv.org/abs/2401.18059v1,https://arxiv.org/pdf/2401.18059v1.pdf
+paper_09,2402.19411v3,"PaECTER: Patent-level representation learning using citation-informed transformers",https://arxiv.org/abs/2402.19411v3,https://arxiv.org/pdf/2402.19411v3.pdf
+paper_10,2404.05961v2,"LLM2Vec: Large Language Models Are Secretly Powerful Text Encoders",https://arxiv.org/abs/2404.05961v2,https://arxiv.org/pdf/2404.05961v2.pdf
+paper_11,2407.12883v4,"BRIGHT: A Realistic and Challenging Benchmark for Reasoning-Intensive Retrieval",https://arxiv.org/abs/2407.12883v4,https://arxiv.org/pdf/2407.12883v4.pdf
+paper_12,2410.02525v4,"Contextual Document Embeddings",https://arxiv.org/abs/2410.02525v4,https://arxiv.org/pdf/2410.02525v4.pdf
+paper_13,2503.09516v5,"Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning",https://arxiv.org/abs/2503.09516v5,https://arxiv.org/pdf/2503.09516v5.pdf
+paper_14,2502.18418v2,"Rank1: Test-Time Compute for Reranking in Information Retrieval",https://arxiv.org/abs/2502.18418v2,https://arxiv.org/pdf/2502.18418v2.pdf

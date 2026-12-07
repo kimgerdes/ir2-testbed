@@ -1,0 +1,24 @@
+# Core scientific & evaluation stack
+numpy>=1.26.4
+pandas>=2.2.0
+scipy>=1.13.0
+matplotlib>=3.9.0
+Pillow>=10.4.0
+
+# PDF preprocessing (PDF -> page images & Docling text extraction)
+PyMuPDF>=1.24.0
+docling==2.30.0
+docling-core==2.29.0
+docling-parse==4.0.1
+docling-ibm-models==3.4.4
+
+# Retrieval models & indexes (BM25, FAISS Mean Pool, Byaldi ColQwen2 Multivector)
+rank-bm25>=0.2.2
+faiss-cpu>=1.8.0
+byaldi==0.0.7
+colpali-engine==0.3.8
+transformers==4.47.1
+torch>=2.4.0
+
+# ViDoRe reproduction (ArxivQA & DocVQA)
+datasets>=3.0.0

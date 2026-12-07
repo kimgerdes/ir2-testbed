@@ -1,0 +1,4 @@
+Method,Index Artifact,Index Size (MB),Build/Load Time (s),Mean Latency (ms/query),Median Latency (ms/query)
+BM25,pages_text.csv,0.96,0.055,0.41,0.39
+Multivector,300_pages_index,57.06,22.5,199.18,160.07
+Mean Pool,300_pages_Mean_Pool_index.faiss,0.15,39.17,191.29,119.68
