@@ -1,0 +1,32 @@
+{
+ "method": "dense:Qwen/Qwen3-Embedding-0.6B",
+ "llm": "llama-2-7b-chat",
+ "temperature": "0.2",
+ "queries": "test",
+ "n_queries": 300,
+ "n_docs_each_side": 5183,
+ "length_ratio_llm_over_human": {
+  "mean": 0.999
+ },
+ "note": "rebuilt from the printed results table of the notebook (p rounded to 4 decimals)",
+ "ndcg@1": {
+  "human": 0.4433,
+  "llm": 0.1367,
+  "relative_delta_pct": 105.75,
+  "ci95": [
+   78.86,
+   129.55
+  ],
+  "p_paired_t": 0.0
+ },
+ "ndcg@10": {
+  "human": 0.6211,
+  "llm": 0.455,
+  "relative_delta_pct": 30.88,
+  "ci95": [
+   25.03,
+   36.56
+  ],
+  "p_paired_t": 0.0
+ }
+}

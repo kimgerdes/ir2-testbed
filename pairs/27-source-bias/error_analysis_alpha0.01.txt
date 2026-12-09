@@ -1,0 +1,17 @@
+
+BIGGEST WINS
+  q1179: rank >100 -> 1  SEEN | The PRR MDA5 has a central DExD/H RNA helices domain.
+  q1175: rank >100 -> 1  SEEN | The PPR MDA5 has two N-terminal CARD domains.
+  q975: rank >100 -> 2  SEEN | Primary pro-inflammatory cytokines induce secondary pro- and anti-inflammatory mediators.
+  q1110: rank >100 -> 6  SEEN | Suboptimal nutrition is not predictive of chronic disease
+  q1363: rank >100 -> 7  SEEN | Venules have a thinner or absent smooth layer compared to arterioles.
+
+BIGGEST LOSSES
+  q820: rank 15 -> >100  unseen | N-terminal cleavage increases success identifying transcription start sites.
+  q821: rank 18 -> >100  unseen | N-terminal cleavage reduces success identifying transcription start sites.
+  q554: rank 6 -> 35  SEEN | Immune complex triggered cell death leads to extracellular release of neutrophil protein H
+  q132: rank 10 -> 15  unseen | Aspirin inhibits the production of PGE2.
+  q238: rank 3 -> 8  SEEN | Cells undergoing methionine restriction may activate miRNAs.
+
+wins seen: 5/5 · losses unseen: 3/5
+better: 72  worse: 26  same: 202

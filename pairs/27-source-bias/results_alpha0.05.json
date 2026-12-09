@@ -1,0 +1,84 @@
+{
+ "pair": "27-source-bias",
+ "method": "BGE-small + debias loss, alpha 0.05",
+ "datasets": {
+  "scifact": {
+   "n_queries": 300,
+   "ndcg10": 0.7761,
+   "recall100": 0.9783,
+   "baseline": {
+    "name": "bge",
+    "ndcg10": 0.7099,
+    "recall100": 0.9483
+   },
+   "ndcg10_vs_baseline": {
+    "delta": 0.0663,
+    "p": 2.34166492171804e-07,
+    "ci95": [
+     0.043,
+     0.0911
+    ]
+   },
+   "recall100_vs_baseline": {
+    "delta": 0.03,
+    "p": 0.014060482132475243,
+    "ci95": [
+     0.0067,
+     0.055
+    ]
+   }
+  },
+  "nfcorpus": {
+   "n_queries": 323,
+   "ndcg10": 0.3528,
+   "recall100": 0.3338,
+   "baseline": {
+    "name": "bge",
+    "ndcg10": 0.3403,
+    "recall100": 0.3044
+   },
+   "ndcg10_vs_baseline": {
+    "delta": 0.0125,
+    "p": 0.020616913482666428,
+    "ci95": [
+     0.0021,
+     0.0232
+    ]
+   },
+   "recall100_vs_baseline": {
+    "delta": 0.0294,
+    "p": 0.0001147766470377501,
+    "ci95": [
+     0.0156,
+     0.0453
+    ]
+   }
+  },
+  "arguana": {
+   "n_queries": 1406,
+   "ndcg10": 0.6008,
+   "recall100": 0.9879,
+   "baseline": {
+    "name": "bge",
+    "ndcg10": 0.606,
+    "recall100": 0.9858
+   },
+   "ndcg10_vs_baseline": {
+    "delta": -0.0053,
+    "p": 0.29816319986160295,
+    "ci95": [
+     -0.0152,
+     0.0047
+    ]
+   },
+   "recall100_vs_baseline": {
+    "delta": 0.0021,
+    "p": 0.2569843343613392,
+    "ci95": [
+     -0.0014,
+     0.0057
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+# René: NFCorpus / ArguAna rewrites and spiral of silence (extension, not in the paper)
+
+- `scripts/generate_rewrites.py`: rewrites 300 documents of NFCorpus and of ArguAna with Qwen2.5-7B-Instruct (4-bit, temperature 0.2, prompt "Please rewrite the following text: {text}"), documents cut to 300 words.
+- `scripts/check_rewrite_meaning.py`: meaning check (all-MiniLM-L6-v2 cosine, length ratio): NFCorpus 0.964 / 0.979, ArguAna 0.916 / 1.044 (`results/meaning_check_*`).
+- `scripts/nfcorpus_bias.py`: source bias on the 300 NFCorpus pairs, same measure as SciFact (`reproduction/source_bias.py`), 482 queries. Δ NDCG@10: BM25 +5.9% (p = 0.10), BGE-small −3.0% (p = 0.33), MiniLM −4.0% (p = 0.20), Contriever −15.9% (p < 0.001), Contriever-MS MARCO −18.4% (p < 0.001) (`results/nfcorpus_source_bias.json`).
+- Same script on the 300 ArguAna pairs, 151 queries: Δ NDCG@10 BM25 +18.4% (p = 0.002), BGE-small −3.2% (p = 0.36), MiniLM +1.7% (p = 0.71), Contriever +77.3% (p < 0.001), Contriever-MS MARCO +4.0% (p = 0.44); NDCG@1 is almost always 0 there, since the relevant counter-argument rarely ranks first (`results/arguana_source_bias.json`).
+- `scripts/spiral_of_silence.py`: SciFact, 50 test queries (seed 42), BM25, 3 rounds of Qwen2.5 passages (zero-shot, then RAG on the top 5) added to the corpus; human share of the top 10: 1.00, 0.89, 0.78, 0.68 (`results/spiral_of_silence.*`). Each passage is written for its query, so it is expected to enter that query's top 10.
+- The 300 + 300 rewrites are in `data/`. Needs a GPU with 12 GB for Qwen2.5-7B; `pip install beir rank_bm25 transformers accelerate bitsandbytes sentence-transformers`. Data: BEIR NFCorpus / ArguAna and the authors' SciFact release.

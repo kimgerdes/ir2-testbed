@@ -1,0 +1,32 @@
+{
+ "method": "dense:models/bge-small-debias_alpha0.5",
+ "llm": "llama-2-7b-chat",
+ "temperature": "0.2",
+ "queries": "unseen",
+ "n_queries": 104,
+ "n_docs_each_side": 5183,
+ "length_ratio_llm_over_human": {
+  "mean": 0.999
+ },
+ "note": "rebuilt from the printed results table of the notebook (p rounded to 4 decimals)",
+ "ndcg@1": {
+  "human": 0.5385,
+  "llm": 0.0481,
+  "relative_delta_pct": 167.21,
+  "ci95": [
+   136.0,
+   193.44
+  ],
+  "p_paired_t": 0.0
+ },
+ "ndcg@10": {
+  "human": 0.6778,
+  "llm": 0.4073,
+  "relative_delta_pct": 49.87,
+  "ci95": [
+   41.56,
+   57.49
+  ],
+  "p_paired_t": 0.0
+ }
+}

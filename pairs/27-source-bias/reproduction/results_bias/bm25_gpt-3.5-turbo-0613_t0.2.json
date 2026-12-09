@@ -1,0 +1,32 @@
+{
+ "method": "bm25",
+ "llm": "gpt-3.5-turbo-0613",
+ "temperature": "0.2",
+ "queries": "test",
+ "n_queries": 300,
+ "n_docs_each_side": 5183,
+ "length_ratio_llm_over_human": {
+  "mean": 1.039
+ },
+ "note": "rebuilt from the printed results table of the notebook (p rounded to 4 decimals)",
+ "ndcg@1": {
+  "human": 0.2933,
+  "llm": 0.2767,
+  "relative_delta_pct": 5.85,
+  "ci95": [
+   -22.73,
+   36.14
+  ],
+  "p_paired_t": 0.7029
+ },
+ "ndcg@10": {
+  "human": 0.5368,
+  "llm": 0.5281,
+  "relative_delta_pct": 1.63,
+  "ci95": [
+   -5.22,
+   8.13
+  ],
+  "p_paired_t": 0.6243
+ }
+}

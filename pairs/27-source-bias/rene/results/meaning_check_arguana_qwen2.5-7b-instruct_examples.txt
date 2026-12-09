@@ -1,0 +1,56 @@
+Manual spot-check examples -- arguana / human vs qwen2.5-7b-instruct (temperature=0.2), seed=42
+================================================================================
+
+--- _id=test-environment-chbwtlgcc-con03b  (cosine similarity=0.8684) ---
+[HUMAN]
+Technological improvements will almost certainly be developed for those who can afford them (as most technology is). However, climate change will have the greatest effect on poor countries that cannot afford mitigation. Potentially, being able to protect the wealthy does not mean that we are not too late on global climate change.
+
+[REWRITE]
+Technological advancements will likely continue to benefit those who can afford them, as has been the case with most technological developments. However, it is the poorer countries that lack the resources for mitigation that will bear the brunt of climate change. This disparity raises an important question: even if we can shield the wealthy from the worst impacts, does that mean we have already missed the window to effectively address global climate change?
+--------------------------------------------------------------------------------
+
+--- _id=test-environment-aeghhgwpe-pro04a  (cosine similarity=0.9073) ---
+[HUMAN]
+Being vegetarian reduces risks of food poisoning  Almost all dangerous types of food poisoning are passed on through meat or eggs. So Campylobacter bacteria, the most common cause of food poisoning in England, are usually found in raw meat and poultry, unpasteurised milk and untreated water. Salmonella come from raw meat, poultry and dairy products and most cases of escherichia coli (E-Coli) food poisoning occur after eating undercooked beef or drinking unpasteurised milk. [1]  Close contact between humans and animals also leads to zoonosis – diseases such as bird ‘flu which can be passed on from animals to humans. Using animal brains in the processed feed for livestock led to BSE in cattle and to CJD in humans who ate beef from infected cows.  [1] Causes of food poisoning, nhs.co.uk, 23rd June 2009
+
+[REWRITE]
+Adopting a vegetarian diet significantly lowers the risk of food poisoning. Most dangerous types of food poisoning are associated with meat or eggs. For instance, Campylobacter bacteria, the leading cause of food poisoning in England, are typically found in raw meat and poultry, unpasteurized milk, and untreated water. Similarly, Salmonella is commonly present in raw meat, poultry, and dairy products, and the majority of E. coli cases result from consuming undercooked beef or unpasteurized milk. Additionally, close contact between humans and animals can lead to zoonotic diseases like avian flu, which can be transmitted from animals to humans. The use of animal brains in livestock feed has been linked to the development of Bovine Spongiform Encephalopathy (BSE) in cattle and Creutzfeldt-Jakob Disease (CJD) in humans who consumed infected beef.
+--------------------------------------------------------------------------------
+
+--- _id=test-health-dhgsshbesbc-con01a  (cosine similarity=0.9156) ---
+[HUMAN]
+Employers have no right to private medical information  Employers have no right to know. This is an arena into which the state has no right to intrude, or to compel intrusion by others. Employers will know if their employee’s work is satisfactory or unsatisfactory – what more do they need to know than that? If employers find out, they might dismiss workers – which is exactly why many employees don’t want to tell them.  If workers are forced to disclose the fact that they have HIV, the merit principle will go out the window. Even if not dismissed, their prospects for promotion will be shattered – because of prejudice, or the perception that their career has in any meaningful sense been ‘finished’ by their condition (which is often not the case as sufferers can work and lead fulfilling lives after diagnosis; life expectancy after diagnosis in the US was 22.5 years in 2005 [1] ).  Even if not fired and career advancement doesn’t suffer, prejudice from co-workers is likely. From harassment to reluctance to associate or interact with the employee, this is something the employee knows he might face. He has a right to decide for himself whether or not to make himself open to that. Managers may promise, or be bound, not to disclose such information to other workers – but how likely is enforcement of such an undertaking? For these reasons, even problems with huge HIV problems like South Africa haven’t adopted this policy.  [1] Harrison, Kathleen M. et al., ‘Life Expectancy After HIV Diagnosis Based on National HIV Surveillance Data From 25 States, United States’, Journal of Acquired Immune Deficiency Syndromes, Vol 53 Issue 1, January 2010,
+
+[REWRITE]
+Employers Have No Right to Private Medical Information
+
+Employers have no legitimate right to access or know about their employees' private medical information. This is a personal matter that should remain confidential and protected by law. Employers only need to know if an employee's work is satisfactory or unsatisfactory—what more do they need to know than that?
+
+If employers discover an employee's medical condition, such as HIV, it could lead to unfair treatment. Employees might fear dismissal or loss of job security, which is precisely why many choose not to disclose such information. Compelling disclosure could undermine the merit principle, leading to unfair career setbacks. Even if an employee is not fired, their prospects for promotion could be severely damaged due to prejudice or the perception that their career is "finished" by their condition. In reality, many people with HIV can continue to work and lead fulfilling lives, with life expectancy after diagnosis being around 22.5 years in the U.S. as of 2005.
+
+Even without firing or significant career impact, co-workers might still treat the employee differently. Harassment or reluctance to interact with the employee could occur, and the employee would have the right to decide whether to share such personal information.
+
+Managers might promise confidentiality, but enforcing such promises can be challenging. Given these risks, countries facing significant HIV challenges, such as South Africa, have generally avoided implementing policies that require disclosure of such sensitive information.
+
+[1] Harrison, K.M. et al., 'Life Expectancy After HIV Diagnosis Based on National HIV Surveillance Data From 25 States, United States', Journal of Acquired Immune Deficiency Syndromes, Vol. 53, Issue 1, January 2010.
+--------------------------------------------------------------------------------
+
+--- _id=test-health-dhghwapgd-con02b  (cosine similarity=0.8944) ---
+[HUMAN]
+If firms are afraid their formulae will be stolen, then they should keep them hidden. Otherwise, they should seek to make their new drug public, benefiting everyone so that the most people possible can have access to them. The release of ideas is most bountiful when there is active and constant competition to produce newer and better products and ideas. This is only possible in the absence of constricting patent protections. Furthermore, firms' attempts to "invent around" patents do not actually benefit anyone, as their aim is often not to improve upon existing models, but to design products that are as close to replicas as possible without violating law. This is a gross misallocation of resources created by the unjust patents regime.
+
+[REWRITE]
+If companies fear that their proprietary formulas might be stolen, they should indeed keep them confidential. However, if they believe in the value of sharing knowledge for the greater good, they should consider making their innovations public, thereby benefiting society at large and ensuring that as many people as possible can access these life-changing drugs. The free flow of ideas is most productive when there is robust and continuous competition to develop newer and better products and concepts. This kind of dynamic environment can only thrive in the absence of restrictive patent protections.
+
+Moreover, companies' efforts to "invent around" existing patents often do not lead to genuine improvements or advancements. Instead, their primary goal is frequently to create products that are nearly identical to existing ones, just enough to avoid legal infringement. This approach represents a significant misallocation of resources and is a result of an unjust patent system that stifles true innovation and progress.
+--------------------------------------------------------------------------------
+
+--- _id=test-health-dhghhbampt-con03a  (cosine similarity=0.9151) ---
+[HUMAN]
+Alternative medical practitioners tend to spend more time with their patients and get a better understanding of them as a whole, as a result they are more likely to treat the person than the symptom  Modern medicine tends to treat an individual symptom without putting it in the context of the whole person and so will often fail to see it as part of a wider pathology.  Alternative practitioners tend to spend more time with their patients and so are better placed to asses individual symptoms as a part of the person as a whole rather than just dealing with symptoms one as a time as the crop up.
+
+[REWRITE]
+Alternative medical practitioners typically invest more time in understanding their patients holistically. This approach allows them to address the individual as a whole rather than just treating symptoms. In contrast, modern medicine often focuses on treating specific symptoms in isolation, which can lead to a lack of consideration for how these symptoms might be interconnected within the patient's overall health.
+
+By spending more time with their patients, alternative practitioners are better equipped to evaluate symptoms in the context of the entire person. They can identify how different aspects of a patient's condition are related, leading to a more comprehensive treatment plan. Modern medicine, on the other hand, may miss these broader connections and focus solely on addressing each symptom as it arises.
+--------------------------------------------------------------------------------

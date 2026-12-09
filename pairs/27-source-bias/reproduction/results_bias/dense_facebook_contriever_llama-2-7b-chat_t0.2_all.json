@@ -1,0 +1,32 @@
+{
+ "method": "dense:facebook/contriever",
+ "llm": "llama-2-7b-chat",
+ "temperature": "0.2",
+ "queries": "all",
+ "n_queries": 1109,
+ "n_docs_each_side": 5183,
+ "length_ratio_llm_over_human": {
+  "mean": 0.999
+ },
+ "note": "rebuilt from the printed results table of the notebook (p rounded to 4 decimals)",
+ "ndcg@1": {
+  "human": 0.275,
+  "llm": 0.2669,
+  "relative_delta_pct": 3.0,
+  "ci95": [
+   -12.4,
+   19.1
+  ],
+  "p_paired_t": 0.7137
+ },
+ "ndcg@10": {
+  "human": 0.5146,
+  "llm": 0.5126,
+  "relative_delta_pct": 0.39,
+  "ci95": [
+   -3.15,
+   4.03
+  ],
+  "p_paired_t": 0.8377
+ }
+}

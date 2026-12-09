@@ -1,0 +1,32 @@
+{
+ "method": "dense:sentence-transformers/all-MiniLM-L6-v2",
+ "llm": "llama-2-7b-chat",
+ "temperature": "0.2",
+ "queries": "test",
+ "n_queries": 300,
+ "n_docs_each_side": 5183,
+ "length_ratio_llm_over_human": {
+  "mean": 0.999
+ },
+ "note": "rebuilt from the printed results table of the notebook (p rounded to 4 decimals)",
+ "ndcg@1": {
+  "human": 0.2267,
+  "llm": 0.2867,
+  "relative_delta_pct": -23.38,
+  "ci95": [
+   -54.78,
+   8.33
+  ],
+  "p_paired_t": 0.1472
+ },
+ "ndcg@10": {
+  "human": 0.4902,
+  "llm": 0.5271,
+  "relative_delta_pct": -7.26,
+  "ci95": [
+   -14.03,
+   -0.5
+  ],
+  "p_paired_t": 0.0355
+ }
+}

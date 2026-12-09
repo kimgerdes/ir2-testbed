@@ -1,0 +1,32 @@
+{
+ "method": "bm25",
+ "llm": "llama-2-7b-chat",
+ "temperature": "0.2",
+ "queries": "all",
+ "n_queries": 1109,
+ "n_docs_each_side": 5183,
+ "length_ratio_llm_over_human": {
+  "mean": 0.999
+ },
+ "note": "rebuilt from the printed results table of the notebook (p rounded to 4 decimals)",
+ "ndcg@1": {
+  "human": 0.3111,
+  "llm": 0.2831,
+  "relative_delta_pct": 9.41,
+  "ci95": [
+   -6.35,
+   25.64
+  ],
+  "p_paired_t": 0.2274
+ },
+ "ndcg@10": {
+  "human": 0.5462,
+  "llm": 0.5351,
+  "relative_delta_pct": 2.05,
+  "ci95": [
+   -1.36,
+   5.34
+  ],
+  "p_paired_t": 0.2415
+ }
+}

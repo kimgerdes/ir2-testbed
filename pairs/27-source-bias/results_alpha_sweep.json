@@ -1,0 +1,171 @@
+{
+ "dev_queries": 161,
+ "train_queries": 519,
+ "unseen_test_queries": 104,
+ "selection": "smallest |Delta NDCG@10| on dev, among values of alpha (the paper's method); test queries never used for the choice",
+ "chosen_on_dev": "alpha=0.01",
+ "note": "summary rebuilt from the printed table of sweep_alpha.py (NDCG@10 only); sweep models are trained on 519 train queries, the final alpha = 0.01 model on all 809 (results.json, reproduction/results_bias/)",
+ "variants": {
+  "BGE-small, no fine-tuning": {
+   "dev": {
+    "ndcg@10": {
+     "relative_delta_pct": -6.8,
+     "ci95": [
+      -14.85,
+      1.39
+     ],
+     "p_paired_t": 0.108,
+     "human": 0.585
+    }
+   },
+   "unseen_test": {
+    "ndcg@10": {
+     "relative_delta_pct": -4.2,
+     "ci95": [
+      -14.39,
+      6.26
+     ],
+     "p_paired_t": 0.415
+    }
+   }
+  },
+  "alpha=0": {
+   "dev": {
+    "ndcg@10": {
+     "relative_delta_pct": 4.4,
+     "ci95": [
+      -3.92,
+      12.55
+     ],
+     "p_paired_t": 0.29,
+     "human": 0.611
+    }
+   },
+   "unseen_test": {
+    "ndcg@10": {
+     "relative_delta_pct": 4.2,
+     "ci95": [
+      -5.48,
+      13.95
+     ],
+     "p_paired_t": 0.422
+    }
+   }
+  },
+  "alpha=0.01": {
+   "dev": {
+    "ndcg@10": {
+     "relative_delta_pct": 4.2,
+     "ci95": [
+      -4.04,
+      12.41
+     ],
+     "p_paired_t": 0.308,
+     "human": 0.61
+    }
+   },
+   "unseen_test": {
+    "ndcg@10": {
+     "relative_delta_pct": 4.2,
+     "ci95": [
+      -5.48,
+      13.95
+     ],
+     "p_paired_t": 0.422
+    }
+   }
+  },
+  "alpha=0.05": {
+   "dev": {
+    "ndcg@10": {
+     "relative_delta_pct": 4.9,
+     "ci95": [
+      -3.34,
+      13.15
+     ],
+     "p_paired_t": 0.236,
+     "human": 0.614
+    }
+   },
+   "unseen_test": {
+    "ndcg@10": {
+     "relative_delta_pct": 4.7,
+     "ci95": [
+      -4.79,
+      14.44
+     ],
+     "p_paired_t": 0.361
+    }
+   }
+  },
+  "alpha=0.1": {
+   "dev": {
+    "ndcg@10": {
+     "relative_delta_pct": 7.9,
+     "ci95": [
+      -0.22,
+      16.3
+     ],
+     "p_paired_t": 0.052,
+     "human": 0.624
+    }
+   },
+   "unseen_test": {
+    "ndcg@10": {
+     "relative_delta_pct": 5.2,
+     "ci95": [
+      -4.03,
+      15.04
+     ],
+     "p_paired_t": 0.31
+    }
+   }
+  },
+  "alpha=0.5": {
+   "dev": {
+    "ndcg@10": {
+     "relative_delta_pct": 23.1,
+     "ci95": [
+      15.97,
+      30.1
+     ],
+     "p_paired_t": 0.0,
+     "human": 0.677
+    }
+   },
+   "unseen_test": {
+    "ndcg@10": {
+     "relative_delta_pct": 21.2,
+     "ci95": [
+      11.91,
+      30.28
+     ],
+     "p_paired_t": 0.0
+    }
+   }
+  },
+  "both copies positive (our idea, not in the paper)": {
+   "dev": {
+    "ndcg@10": {
+     "relative_delta_pct": 4.0,
+     "ci95": [
+      -4.15,
+      11.97
+     ],
+     "p_paired_t": 0.338,
+     "human": 0.606
+    }
+   },
+   "unseen_test": {
+    "ndcg@10": {
+     "relative_delta_pct": 6.1,
+     "ci95": [
+      -3.59,
+      15.52
+     ],
+     "p_paired_t": 0.227
+    }
+   }
+  }
+ }
+}
