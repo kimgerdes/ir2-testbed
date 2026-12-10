@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>README figures</title>
+<!-- The README's figures: node render.mjs (Playwright) screenshots each <figure> to figures/<id>.png -->
+<style>
+:root{--ink:#1b1b1d;--muted:#6d6d73;--faint:#a3a3a8;--line:#e6e6e2;--bg:#fff;--soft:#f6f6f3;--accent:#2f5bd3;--accent-soft:#eef2fd;--good:#1d8549;--good-soft:#e8f5ed;--mid:#9a6500;--mid-soft:#fdf3de;--bad:#c0352b;--bad-soft:#fcecea}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#ddd}
+figure{width:980px;margin:0 0 20px;padding:28px 32px;background:var(--bg)}
+.q{font-size:19px;font-weight:600}
+.small{font-size:13px;color:var(--muted)}
+.step{display:grid;grid-template-columns:30px 1fr;gap:12px;margin-top:22px}
+.n{display:grid;place-items:center;width:26px;height:26px;font-size:13px;font-weight:700;color:#fff;background:var(--ink);border-radius:50%}
+.t{font-weight:600;margin-bottom:6px}
+.chip{display:inline-block;padding:0 7px;font-size:12px;font-weight:600;line-height:1.6;border-radius:999px;white-space:nowrap}
+.good{color:var(--good);background:var(--good-soft)}.mid{color:var(--mid);background:var(--mid-soft)}.bad{color:var(--bad);background:var(--bad-soft)}.acc{color:var(--accent);background:var(--accent-soft)}
+.meter{position:relative;display:inline-block;width:220px;height:7px;margin:0 10px;vertical-align:middle;background:var(--line);border-radius:4px}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:4px}
+.meter b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{padding:5px 8px;font-size:12px;font-weight:500;color:var(--muted);text-align:right;border-bottom:1px solid var(--line)}
+td{padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+tr.kept td{background:var(--accent-soft);font-weight:600}
+td.score{font-weight:700}
+code{font:12.5px/1.5 Consolas,ui-monospace,monospace}
+.prompt{display:block;padding:10px 12px;white-space:pre-wrap;background:var(--soft);border-radius:8px}
+.formula{display:inline-block;margin:4px 0;padding:6px 12px;background:var(--soft);border-radius:8px}
+.answer{margin-top:8px;font-size:16px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 6px;font-size:13.5px}
+.box{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);white-space:nowrap}
+.box small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+.box.sr{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.arrow{color:var(--faint)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:18px}
+.col h4{display:flex;justify-content:space-between;margin:0 0 6px;padding-bottom:6px;font-size:13.5px;border-bottom:1px solid var(--line)}
+.col h4 b{font-size:16px}
+.col ol{margin:0;padding-left:26px;font-size:12.5px}
+.col li{padding:3px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col li.rel{background:var(--good-soft);color:var(--good);font-weight:600}
+.grid{display:grid;grid-template-columns:170px auto 24px auto 24px auto 24px auto;gap:14px 6px;align-items:center;justify-content:start}
+.grid .arrow{text-align:center;font-size:18px}
+.sep{grid-column:1/-1;border-top:1px solid var(--line)}
+.box.stack{display:grid;gap:1px}
+.box.stack small{margin-bottom:6px}
+.box.stack small:last-child{margin-bottom:0}
+.lane{font-weight:700;font-size:14px}
+.lane small{display:block;font-weight:400;color:var(--muted)}
+.file{font-family:Consolas,ui-monospace,monospace;font-size:12.5px;font-weight:600}
+</style>
+</head>
+<body>
+
+<figure id="selfrag-answer">
+  <div class="small">PopQA · gold answer: August Derleth</div>
+  <div class="q">Who is the author of Time to Come?</div>
+
+  <div class="step"><span class="n">1</span><div>
+    <div class="t">Retrieve?</div>
+    P([Retrieval]) / (P([Retrieval]) + P([No Retrieval])) = <b>0.64</b><span class="meter"><i style="width:64%"></i><b style="left:20%"></b></span>&gt; δ = 0.2: <b>yes</b>
+    <div class="small" style="margin-top:4px">Without passages it would say: “The author of Time to Come is John Wyndham.” <span class="chip bad">✗ wrong</span></div>
+  </div></div>
+
+  <div class="step"><span class="n">2</span><div>
+    <div class="t">One answer per retrieved passage, each critiqued by the model itself</div>
+    <div class="small" style="margin-bottom:6px">Output for passage 1: <span class="chip good">[Relevant]</span> The author of Time to Come is August Derleth. <span class="chip good">[Fully supported]</span> <span class="chip good">[Utility:5]</span></div>
+    <table>
+      <tr><th>Passage</th><th>Answer written from it</th><th>IsREL</th><th>IsSUP</th><th>IsUSE</th><th>fluency</th><th>score</th></tr>
+      <tr class="kept"><td>1. Time to Come (the anthology)</td><td>August Derleth <span class="chip good">✓</span></td><td>0.98</td><td>0.97</td><td>1.00</td><td>0.90</td><td class="score">3.36</td></tr>
+      <tr><td>2. Shall Come a Time</td><td>F. J. Thwaites <span class="chip bad">✗</span></td><td>0.95</td><td>0.87</td><td>1.00</td><td>0.91</td><td class="score">3.23</td></tr>
+      <tr><td>3. The Life of the World to Come</td><td>Kage Baker <span class="chip bad">✗</span></td><td>0.94</td><td>0.74</td><td>1.00</td><td>0.89</td><td class="score">3.07</td></tr>
+      <tr><td>4. Time to Come (its contents)</td><td>Poul Anderson <span class="chip bad">✗</span></td><td>0.84</td><td>0.67</td><td>1.00</td><td>0.87</td><td class="score">2.88</td></tr>
+      <tr><td>5. The Life to Come</td><td>E. M. Forster <span class="chip bad">✗</span></td><td>0.92</td><td>0.75</td><td>1.00</td><td>0.90</td><td class="score">3.07</td></tr>
+    </table>
+  </div></div>
+
+  <div class="step"><span class="n">3</span><div>
+    <div class="t">Keep the best score</div>
+    <span class="formula">score = fluency + IsREL + IsSUP + ½ · IsUSE</span>
+    <span class="small">&nbsp; IsREL = P(Relevant), IsSUP = P(Fully) + ½ P(Partially), IsUSE = expected rating in [−1, 1]</span>
+    <div class="answer">“The author of Time to Come is August Derleth.” <span class="chip good">✓ right</span></div>
+    <div class="small">Every candidate is tagged [Relevant] and [Fully supported]; the probabilities behind the tags still separate them.</div>
+  </div></div>
+</figure>
+
+<figure id="reranker">
+  <div class="small">SciFact claim 768</div>
+  <div class="q">Mercaptopurine is anabolized into the inactive methylmercaptopurine by thiopurine methyltrasnferase (TPMT).</div>
+  <div class="flow">
+    <span class="box">BM25 top 100</span><span class="arrow">→</span>
+    <span class="box">keep the top 20</span><span class="arrow">→</span>
+    <span class="box sr">Self-RAG reads each (claim, abstract) once</span><span class="arrow">→</span>
+    <span class="box">sort by IsREL</span>
+  </div>
+  <div class="small">Ranks 21 to 100 keep BM25’s order, so Recall@100 does not change.</div>
+  <div style="margin-top:16px"><div>
+    <div class="t">What Self-RAG reads, and the one number we keep</div>
+    <code class="prompt">### Instruction:
+Mercaptopurine is anabolized into the inactive methylmercaptopurine by thiopurine …
+
+### Response:
+[Retrieval]&lt;paragraph&gt;Activating mutations in the NT5C2 nucleotidase gene drive chemotherapy resistance in relapsed ALL …&lt;/paragraph&gt;<b style="color:var(--accent)">▮</b></code>
+    <div style="margin-top:6px">Next token: <span class="chip good">[Relevant] 0.967</span> vs <span class="chip bad">[Irrelevant] 0.033</span> → IsREL = 0.967. No text is generated: one forward pass per pair.</div>
+  </div></div>
+  <div class="cols">
+    <div class="col"><h4>BM25 <b>0.32</b></h4><ol>
+      <li>A common missense variant in NUDT15…</li><li>Prognostic importance of 6-mercaptopurine…</li><li>Aptamer-functionalized lipid nanoparticles…</li><li>Wnt7a/Fzd7 signalling…</li><li>Determinants of adolescent physical activity…</li><li>Tyr26 phosphorylation of PGAM1…</li><li>Regulation of beta catenin signaling…</li><li class="rel">Activating mutations in the NT5C2…</li></ol></div>
+    <div class="col"><h4>Cross-encoder <b>0.00</b></h4><ol>
+      <li>Prognostic importance of 6-mercaptopurine…</li><li>A common missense variant in NUDT15…</li><li>Variables affecting kinetics of MRD…</li><li>The translation initiation factor 3f…</li><li>Tyr26 phosphorylation of PGAM1…</li><li>Histone variant H2A.Z marks…</li><li>Aptamer-functionalized lipid nanoparticles…</li><li>Control of nutrient stress-induced…</li></ol>
+      <div class="small" style="margin-top:4px">The relevant abstract: 12th</div></div>
+    <div class="col"><h4>Self-RAG <b style="color:var(--accent)">1.00</b></h4><ol>
+      <li class="rel">Activating mutations in the NT5C2… 0.967</li><li>Prognostic importance of 6-mercaptopurine… 0.953</li><li>A common missense variant in NUDT15… 0.936</li><li>Metformin reverses established lung fibrosis… 0.788</li><li>Tyr26 phosphorylation of PGAM1… 0.777</li><li>Histone structure and nucleosome stability 0.777</li><li>Aptamer-functionalized lipid nanoparticles… 0.743</li><li>Regulation of beta catenin signaling… 0.719</li></ol></div>
+  </div>
+  <div class="small" style="margin-top:10px">nDCG@10 in each header. Green: labelled relevant. The cross-encoder and Self-RAG rerank the same 20 documents.</div>
+</figure>
+
+<figure id="pipeline" style="width:1120px">
+  <div class="grid">
+    <div class="lane">Testbed<small>Track A: SciFact, NFCorpus</small></div>
+    <span class="box">testbed’s BM25 run<small>top 20 per query</small></span><span class="arrow">→</span>
+    <span class="box sr"><span class="file">method.py</span><small>Self-RAG 7B reads each pair<br>scores kept in cache/</small></span><span class="arrow">→</span>
+    <span class="box"><span class="file">runs/</span><small>reranked runs</small></span><span class="arrow">→</span>
+    <span class="box"><span class="file">testbed.py score</span><small>→ results.json, vs the<br>cross-encoder: p, CI</small></span>
+
+    <div class="sep"></div>
+    <div class="lane">Reproduction<small>PopQA, ASQA (Table 2)</small></div>
+    <span class="box sr stack"><span class="file">reproduce.ipynb</span><small>PopQA: off, top-1, on, adaptive</small><span class="file">asqa.ipynb</span><small>ASQA: off, on (beam search)</small><span class="file">asqa_citations.ipynb</span><small>citation precision, recall</small></span><span class="arrow">→</span>
+    <span class="box"><span class="file">outputs/</span><small>one line per question</small></span><span class="arrow">→</span>
+    <span class="box"><span class="file">ci.py</span><small>95% CIs, paired tests</small></span><span></span><span></span>
+
+    <div class="sep"></div>
+    <div class="lane">Demo<small>demo/, a laptop CPU is enough</small></div>
+    <span class="box stack"><span class="file">demo.py</span><small>cache/ → demo_data.js</small><span class="file">examples.py</span><small>model answers → examples_data.js</small></span><span class="arrow">→</span>
+    <span class="box"><span class="file">demo.html</span><small>opens offline</small></span><span class="arrow">←</span>
+    <span class="box sr"><span class="file">live.py</span><small>serves it, answers and<br>ranks any question</small></span><span></span><span></span>
+  </div>
+</figure>
+
+</body>
+</html>

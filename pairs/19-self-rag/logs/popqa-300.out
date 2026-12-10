@@ -1,0 +1,10 @@
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU | memory: 3.76 GB
+Sure![Retrieval]<paragraph>[Irrelevant]Here are some key differences between llamas and alpacas:
+
+1.Appearance:2.3.4.5.[Utility:5]</s>
+{'text': '[Relevant]Alpacas are considerably smaller than llamas, and unlike llamas, they were not bred to be working animals, but were bred specifically for their fiber.[Fully supported][Utility:5]</s>', 'seq': 0.8663609779803875, 's_rel': 0.9995694160461426, 's_sup': 0.893647313117981, 's_use': 0.881189632229507, 'score': 3.2001725232592646}
+300 questions
+accuracy off      0.300
+accuracy top-1    0.513  (first passage, no critique)
+accuracy on       0.550  (best of 5 passages by the critique score)
+accuracy adaptive 0.537  (δ = 0.2, retrieves for 89%)

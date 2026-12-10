@@ -1,0 +1,4 @@
+scifact   nDCG@10 0.697 vs ce 0.688: +0.009 [-0.0235, 0.0409] p=0.59 · Recall@100 0.918 vs 0.918
+nfcorpus  nDCG@10 0.319 vs ce 0.347: -0.028 [-0.0434, -0.0134] p=0.000269 · Recall@100 0.246 vs 0.246
+arguana: no run file, skipped
+wrote pairs\19-self-rag\results.json
