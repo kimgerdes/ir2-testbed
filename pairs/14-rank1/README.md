@@ -13,6 +13,7 @@ python testbed.py score pairs/14-rank1/runs --method "Rank1-3B (reasoning), BM25
 Other runs of the analysis: `--model jhu-clsp/rank1-0.5b` or `rank1-1.5b`, `--no_reasoning`, `--authors_prompt` (the paper's dataset prompts), `--out <dir>`. `runs/pairs/` keeps P(true) and the reasoning of every pair.
 
 - `reproduce.ipynb`: Rank1-7B on BRIGHT Biology and TheoremQA-theorems (paper, Table 1), with and without reasoning, authors' prompt vs raw query (Kaggle, 2 × T4, about 14 h).
+- `kaggle_testbed.ipynb`: the Kaggle notebook (2 × T4) that produced our testbed runs: unlike `method.py`, it also runs the cross-encoder on our top-20 (`vs_ce_top20`) and records timings and capped answers, and its outputs are the files `analysis.ipynb` reads.
 - `analysis.ipynb`: all testbed runs: model size, reasoning, prompt, cost, score polarization, error analysis, and why the paper's TheoremQA first stage has 78 queries where BRIGHT now has 76.
 - `slides.pdf`: the presentation.
 - `demo.py`, `demo/`: the demo in the browser (queries in `demo.md`). Hero and failure are precomputed in `demo/queries.json`; typed claims run live, on a Mac with Apple silicon (MLX):
