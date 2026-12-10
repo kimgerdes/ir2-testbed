@@ -1,0 +1,32 @@
+{
+ "method": "dense:BAAI/bge-small-en-v1.5",
+ "llm": "gpt-3.5-turbo-0613",
+ "temperature": "0.2",
+ "queries": "test",
+ "n_queries": 300,
+ "n_docs_each_side": 5183,
+ "length_ratio_llm_over_human": {
+  "mean": 1.039
+ },
+ "note": "rebuilt from the printed results table of the notebook (p rounded to 4 decimals)",
+ "ndcg@1": {
+  "human": 0.25,
+  "llm": 0.3533,
+  "relative_delta_pct": -34.25,
+  "ci95": [
+   -63.69,
+   -6.52
+  ],
+  "p_paired_t": 0.021
+ },
+ "ndcg@10": {
+  "human": 0.5299,
+  "llm": 0.5714,
+  "relative_delta_pct": -7.54,
+  "ci95": [
+   -13.27,
+   -1.51
+  ],
+  "p_paired_t": 0.0174
+ }
+}

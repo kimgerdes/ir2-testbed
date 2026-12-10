@@ -1,0 +1,32 @@
+{
+ "method": "ce:cross-encoder/ms-marco-MiniLM-L-6-v2",
+ "llm": "llama-2-7b-chat",
+ "temperature": "0.2",
+ "queries": "test",
+ "n_queries": 300,
+ "n_docs_each_side": 5183,
+ "length_ratio_llm_over_human": {
+  "mean": 0.999
+ },
+ "note": "rebuilt from the printed results table of the notebook (p rounded to 4 decimals)",
+ "ndcg@1": {
+  "human": 0.3,
+  "llm": 0.2833,
+  "relative_delta_pct": 5.71,
+  "ci95": [
+   -27.22,
+   34.33
+  ],
+  "p_paired_t": 0.7061
+ },
+ "ndcg@10": {
+  "human": 0.5412,
+  "llm": 0.5396,
+  "relative_delta_pct": 0.28,
+  "ci95": [
+   -6.29,
+   6.82
+  ],
+  "p_paired_t": 0.9323
+ }
+}

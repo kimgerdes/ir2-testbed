@@ -1,0 +1,3 @@
+dataset,candidate_lm,temperature,n_pairs,mean_cosine_similarity,std_cosine_similarity,mean_length_ratio,std_length_ratio
+nfcorpus,qwen2.5-7b-instruct,0.2,300,0.963555,0.024609,0.978526,0.158666
+arguana,qwen2.5-7b-instruct,0.2,300,0.916197,0.040834,1.043622,0.197913

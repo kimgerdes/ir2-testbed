@@ -1,0 +1,32 @@
+{
+ "method": "dense:BAAI/bge-small-en-v1.5",
+ "llm": "llama-2-7b-chat",
+ "temperature": "0.2",
+ "queries": "all",
+ "n_queries": 1109,
+ "n_docs_each_side": 5183,
+ "length_ratio_llm_over_human": {
+  "mean": 0.999
+ },
+ "note": "rebuilt from the printed results table of the notebook (p rounded to 4 decimals)",
+ "ndcg@1": {
+  "human": 0.2534,
+  "llm": 0.3652,
+  "relative_delta_pct": -36.15,
+  "ci95": [
+   -50.99,
+   -21.13
+  ],
+  "p_paired_t": 0.0
+ },
+ "ndcg@10": {
+  "human": 0.5544,
+  "llm": 0.5912,
+  "relative_delta_pct": -6.43,
+  "ci95": [
+   -9.63,
+   -3.18
+  ],
+  "p_paired_t": 0.0001
+ }
+}
