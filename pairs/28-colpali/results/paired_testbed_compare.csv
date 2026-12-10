@@ -1,0 +1,13 @@
+Slice,N,Comparison,Delta,95% CI Low,95% CI High,Paired t p-value,Sig (alpha=0.05)
+overall,50,Multivector - BM25,0.2186,0.1019,0.3328,0.0006,Yes
+overall,50,Multivector - Mean Pool,0.343,0.2331,0.4503,0.0,Yes
+overall,50,BM25 - Mean Pool,0.1244,-0.0076,0.2581,0.0767,No (noise)
+text,18,Multivector - BM25,0.2216,0.0912,0.3512,0.0048,Yes
+text,18,Multivector - Mean Pool,0.3373,0.1657,0.5002,0.0014,Yes
+text,18,BM25 - Mean Pool,0.1157,-0.0499,0.2795,0.2037,No (noise)
+table,17,Multivector - BM25,0.2147,0.0347,0.4092,0.0409,Yes
+table,17,Multivector - Mean Pool,0.3416,0.148,0.5061,0.0025,Yes
+table,17,BM25 - Mean Pool,0.1269,-0.1316,0.3847,0.3574,No (noise)
+figure,15,Multivector - BM25,0.2193,-0.0679,0.4978,0.17,No (noise)
+figure,15,Multivector - Mean Pool,0.3515,0.1366,0.5757,0.0096,Yes
+figure,15,BM25 - Mean Pool,0.1322,-0.1402,0.4144,0.3757,No (noise)
