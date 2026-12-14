@@ -1,0 +1,32 @@
+{
+ "pair": "15-hyde",
+ "method": "HyDE + BGE-small, web-search prompt (N=8)",
+ "datasets": {
+  "nfcorpus": {
+   "n_queries": 323,
+   "ndcg10": 0.3543,
+   "recall100": 0.3309,
+   "baseline": {
+    "name": "bge",
+    "ndcg10": 0.3403,
+    "recall100": 0.3044
+   },
+   "ndcg10_vs_baseline": {
+    "delta": 0.0139,
+    "p": 0.041524159195322576,
+    "ci95": [
+     0.0009,
+     0.0271
+    ]
+   },
+   "recall100_vs_baseline": {
+    "delta": 0.0265,
+    "p": 2.5270671125550428e-05,
+    "ci95": [
+     0.0147,
+     0.0391
+    ]
+   }
+  }
+ }
+}
