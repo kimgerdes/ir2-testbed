@@ -31,7 +31,7 @@ python testbed/compare_stats.py                  # offline 95% CIs & paired t-te
 | **Table (17)** | **0.6769** [0.492, 0.843] | 0.4622 [0.235, 0.685] | 0.3353 [0.195, 0.479] | **0.4455** [0.279, 0.612] | **+0.2147** (`0.0409`*) | **+0.2314** (`0.0123`*) |
 | **Figure (15)** | **0.7681** [0.602, 0.917] | 0.5488 [0.377, 0.721] | 0.4166 [0.247, 0.595] | **0.4249** [0.277, 0.566] | +0.2193 (`0.1700`) | **+0.3432** (`0.0100`*) |
 
-*\*Statistically significant at `alpha = 0.05` (`testbed.compare(a, b, seed=0)`). Single-gold overall `nDCG@5`: Multivector `v1.0` `0.6861`, BM25 `0.4649`, Mean Pool `v0.1`-query `0.3656`, Mean Pool `v1.0` same-checkpoint `0.3677` (CI `[0.262, 0.476]`, Hit@1 `18% -> 38%`, Hit@5 `54% -> 70%`). `BM25 - Mean Pool (v0.1)` overall: `+0.1244`, `p = 0.0767` (NS); `Pool v1.0 - Pool v0.1`: `+0.0462` audited (`p = 0.1729`, NS).*
+*\*Statistically significant at `alpha = 0.05` (`testbed.compare(a, b, seed=0)`). Single-gold overall `nDCG@5`: Multivector `v1.0` `0.6861` (Hit@1 `48% -> 62%`, Hit@5 `86% -> 92%`), BM25 `0.4649` (Hit@1 `26% -> 38%`, Hit@5 `64% -> 74%`), Mean Pool `v1.0` same-checkpoint `0.3677` (CI `[0.262, 0.476]`, Hit@1 `18% -> 38%`, Hit@5 `54% -> 70%`), Mean Pool `v0.1`-query `0.3656` (Hit@1 `14% -> 26%`, Hit@5 `56% -> 66%`). Initial `MV - Mean Pool (v0.1)` audited: `+0.3430` overall (`<0.0001`*), `+0.3373` text (`0.0014`*), `+0.3416` table (`0.0025`*), `+0.3515` figure (`0.0096`*); `BM25 - Mean Pool (v0.1)` overall: `+0.1244`, `p = 0.0767` (NS); `Pool v1.0 - Pool v0.1`: `+0.0462` audited (`p = 0.1729`, NS).*
 
 **Post-Audit Clean-Baseline Verification (Discussant Follow-Up):**
 Following our discussants' code review, we fixed three baseline issues in the codebase (`pdf_preprocessing.py` now exports Docling `TableItem` cells via `export_to_markdown`; `evaluate_testbed.ipynb` now uses regex `\w+` tokenization for BM25 and `vidore/colqwen2-v1.0` for Mean Pool queries; and 8 stale `mv_minus_bm25_audited` helper rows in `results/queries_evaluated.csv` were recomputed). Below are the exact **clean-baseline** numbers (`testbed.compare(a, b, seed=0)`):
@@ -53,4 +53,4 @@ Following our discussants' code review, we fixed three baseline issues in the co
 | **Mean Pool** | `300_pages_Mean_Pool_index.faiss` | **0.15 MB** | 191.29 ms/q | 119.68 ms/q |
 | **Multivector** | `300_pages_index` (233,354 patches) | 57.06 MB | 199.18 ms/q | 160.07 ms/q |
 
-*Colab T4 indexing time for Multivector: ~24.7 min (~4.78 s/page); T4 query latency: ~161 ms/q (42 ms pure CPU MaxSim).*
+*Table above logs local evaluation latencies (`results/efficiency_summary.csv`). On Google Colab T4: Multivector indexing ~24.7 min (~4.78 s/page); T4 query latency ~1.34 ms/q (BM25), ~86.1 ms/q (Mean Pool), and ~161.2 ms/q (Multivector: 119 ms query encoding + 42 ms MaxSim scoring).*
