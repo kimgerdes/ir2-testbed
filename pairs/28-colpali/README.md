@@ -24,26 +24,26 @@ python testbed/compare_stats.py                  # offline 95% CIs & paired t-te
 
 ## 2. 310-Page PDF Testbed (`testbed/evaluate_testbed.ipynb`, Audited `nDCG@5`)
 
-| Slice (N) | Multivector (`v1.0`) [95% CI] | BM25 [95% CI] | Mean Pool (`v0.1` q / `v1.0` doc) [95% CI] | Mean Pool (`v1.0` same-ckpt, single-gold) | MV - BM25 (`p`) | MV - MP (`p`) |
+| Slice (N) | Multivector (`v1.0`) [95% CI] | BM25 [95% CI] | Mean Pool (`v0.1` q / `v1.0` doc) [95% CI] | Mean Pool (`v1.0` same-ckpt) [95% CI] | MV - BM25 (`p`) | MV - MP `v1.0` (`p`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Overall (50)** | **0.7526** [0.664, 0.833] | 0.5340 [0.428, 0.638] | 0.4096 [0.312, 0.510] | **0.5290** | **+0.2186** (`0.0006`*) | **+0.3430** (`<0.0001`*) |
-| **Text (18)** | **0.8112** [0.712, 0.901] | 0.5896 [0.450, 0.717] | 0.4739 [0.294, 0.652] | **0.6478** | **+0.2216** (`0.0048`*) | **+0.3373** (`0.0014`*) |
-| **Table (17)** | **0.6769** [0.492, 0.843] | 0.4622 [0.235, 0.685] | 0.3353 [0.195, 0.479] | **0.3973** | **+0.2147** (`0.0409`*) | **+0.3416** (`0.0025`*) |
-| **Figure (15)** | **0.7681** [0.602, 0.917] | 0.5488 [0.377, 0.721] | 0.4166 [0.247, 0.595] | **0.5357** | +0.2193 (`0.1700`) | **+0.3515** (`0.0096`*) |
+| **Overall (50)** | **0.7526** [0.664, 0.833] | 0.5340 [0.428, 0.638] | 0.4096 [0.312, 0.510] | **0.4558** [0.359, 0.555] | **+0.2186** (`0.0006`*) | **+0.2968** (`<0.0001`*) |
+| **Text (18)** | **0.8112** [0.712, 0.901] | 0.5896 [0.450, 0.717] | 0.4739 [0.294, 0.652] | **0.4914** [0.303, 0.674] | **+0.2216** (`0.0048`*) | **+0.3198** (`0.0029`*) |
+| **Table (17)** | **0.6769** [0.492, 0.843] | 0.4622 [0.235, 0.685] | 0.3353 [0.195, 0.479] | **0.4455** [0.279, 0.612] | **+0.2147** (`0.0409`*) | **+0.2314** (`0.0123`*) |
+| **Figure (15)** | **0.7681** [0.602, 0.917] | 0.5488 [0.377, 0.721] | 0.4166 [0.247, 0.595] | **0.4249** [0.277, 0.566] | +0.2193 (`0.1700`) | **+0.3432** (`0.0100`*) |
 
-*\*Statistically significant at `alpha = 0.05` (`testbed.compare(a, b, seed=0)`). Single-gold overall `nDCG@5`: Multivector `v1.0` `0.6861`, BM25 `0.4649`, Mean Pool `v0.1`-query `0.3656`, Mean Pool `v1.0` same-checkpoint `0.5290`. `BM25 - Mean Pool (v0.1)` overall: `+0.1244`, `p = 0.0767` (NS).*
+*\*Statistically significant at `alpha = 0.05` (`testbed.compare(a, b, seed=0)`). Single-gold overall `nDCG@5`: Multivector `v1.0` `0.6861`, BM25 `0.4649`, Mean Pool `v0.1`-query `0.3656`, Mean Pool `v1.0` same-checkpoint `0.3677` (CI `[0.262, 0.476]`, Hit@1 `18% -> 38%`, Hit@5 `54% -> 70%`). `BM25 - Mean Pool (v0.1)` overall: `+0.1244`, `p = 0.0767` (NS); `Pool v1.0 - Pool v0.1`: `+0.0462` audited (`p = 0.1729`, NS).*
 
 **Post-Audit Clean-Baseline Verification (Discussant Follow-Up):**
 Following our discussants' code review, we fixed three baseline issues in the codebase (`pdf_preprocessing.py` now exports Docling `TableItem` cells via `export_to_markdown`; `evaluate_testbed.ipynb` now uses regex `\w+` tokenization for BM25 and `vidore/colqwen2-v1.0` for Mean Pool queries; and 8 stale `mv_minus_bm25_audited` helper rows in `results/queries_evaluated.csv` were recomputed). Below are the exact **clean-baseline** numbers (`testbed.compare(a, b, seed=0)`):
 
-| Slice (N) | MaxSim `v1.0` (Single / Audited) | Clean BM25 (`PyMuPDF` full text + `\w+`, Single / Audited) | Same-Ckpt Pool `v1.0` (Single-Gold) | MaxSim vs. Clean BM25 (Single / Audited) | MaxSim vs. Pool `v1.0` (Single-Gold) |
+| Slice (N) | MaxSim `v1.0` (Single / Audited) | Clean BM25 (`PyMuPDF` full text + `\w+`, Single / Audited) | Same-Ckpt Pool `v1.0` (Single / Audited) | MaxSim vs. Clean BM25 (Single / Audited) | MaxSim vs. Pool `v1.0` (Single / Audited) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Overall (50)** | **0.6861** / **0.7526** | 0.5833 / 0.6680 | 0.5290 | +0.1028 (`p=0.068`) / +0.0846 (`p=0.084`) | **+0.1571 (`p=0.0178`*)** |
-| **Text (18)** | **0.7310** / **0.8112** | 0.6685 / 0.7889 | 0.6478 | +0.0625 (`p=0.406`) / +0.0223 (`p=0.702`) | +0.0832 (`p=0.453`) |
-| **Table (17)** | **0.5815** / **0.6769** | 0.5502 / 0.5889 | 0.3973 | +0.0313 (`p=0.728`) / +0.0880 (`p=0.314`) | +0.1842 (`p=0.080`) |
-| **Figure (15)** | **0.7508** / **0.7681** | 0.5186 / 0.6128 | 0.5357 | **+0.2322 (`p=0.086`)** / **+0.1553 (`p=0.180`)** | +0.2151 (`p=0.125`) |
+| **Overall (50)** | **0.6861** / **0.7526** | 0.5833 / 0.6680 | 0.3677 / 0.4558 | +0.1028 (`p=0.068`) / +0.0846 (`p=0.084`) | **+0.3184 (`<0.0001`*)** / **+0.2968 (`<0.0001`*)** |
+| **Text (18)** | **0.7310** / **0.8112** | 0.6685 / 0.7889 | 0.3634 / 0.4914 | +0.0625 (`p=0.406`) / +0.0223 (`p=0.702`) | **+0.3676 (`0.0008`*)** / **+0.3198 (`0.0029`*)** |
+| **Table (17)** | **0.5815** / **0.6769** | 0.5502 / 0.5889 | 0.3686 / 0.4455 | +0.0313 (`p=0.728`) / +0.0880 (`p=0.314`) | +0.2129 (`p=0.061`) / **+0.2314 (`0.0123`*)** |
+| **Figure (15)** | **0.7508** / **0.7681** | 0.5186 / 0.6128 | 0.3720 / 0.4249 | **+0.2322 (`p=0.086`)** / **+0.1553 (`p=0.180`)** | **+0.3788 (`0.0094`*)** / **+0.3432 (`0.0100`*)** |
 
-*Notes: Adding full table cells via PyMuPDF (`lower().split()`) lifts audited BM25 from `0.5340` to `0.5762` (`+0.0422`, `MV - BM25 = +0.1765`, `p = 0.0006`); stripping punctuation (`\w+`) lifts it another `+0.0918` to `0.6680` (evaluated on the existing `+31` audited pool). Once BM25 is cleaned, the plain-text gap shrinks to `+0.022` while **Figures emerge as ColQwen2's largest win (`+0.232` single-gold / `+0.155` audited, 7x Text)**. Against our earlier `0.6620` MaxSim run (`Final_Analysis.ipynb`), `Pool v1.0 (0.5290)` gives `+0.1330` (`testbed.compare p = 0.0441`, Wilcoxon `p = 0.0381`); against our submitted `0.6861` run it gives **`+0.1571` (`testbed.compare p = 0.0178`)**.*
+*Notes: Adding full table cells via PyMuPDF (`lower().split()`) lifts audited BM25 from `0.5340` to `0.5762` (`+0.0422`, `MV - BM25 = +0.1765`, `p = 0.0006`); stripping punctuation (`\w+`) lifts it another `+0.0918` to `0.6680` (evaluated on the existing `+31` audited pool). Once BM25 is cleaned, the plain-text gap shrinks to `+0.022` while **Figures emerge as ColQwen2's largest win (`+0.232` single-gold / `+0.155` audited, 7x Text)**. Aligning Mean Pool queries to the same `vidore/colqwen2-v1.0` checkpoint against `embeddings_0.pt` only shifts single-gold from `0.3656` to `0.3677` and audited from `0.4096` to `0.4558` (`+0.0462`, `p = 0.173`, NS), confirming that MaxSim's `+0.2968` (`p < 0.0001`) gain over single-vector pooling comes from late interaction rather than checkpoint mismatch.*
 
 ## 3. Efficiency (310 Pages)
 
