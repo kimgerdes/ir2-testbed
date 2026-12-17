@@ -18,15 +18,17 @@ OUT_DIR.mkdir(exist_ok=True)
 TMP_RUNS = HERE / "runs" / "variants"
 
 
-def run_dense_hyde(model_name, folder, prefix="", out_run_dir=None):
+def run_dense_hyde(model_name, folder, prefix="", out_run_dir=None, datasets=testbed.DATASETS, words=None):
     model = SentenceTransformer(model_name, device=testbed.device())
     runs = {}
-    for name in testbed.DATASETS:
+    for name in datasets:
         corpus, queries, _ = testbed.load(name)
         ids, qids = list(corpus), list(queries)
         D = model.encode(testbed.doc_texts(corpus), batch_size=64, normalize_embeddings=True, show_progress_bar=False, convert_to_numpy=True)
         Q = model.encode([prefix + queries[q] for q in qids], batch_size=64, normalize_embeddings=True, show_progress_bar=False, convert_to_numpy=True)
         gens = hyde.load_generations(name, folder=folder)
+        if words:
+            gens = {q: [" ".join(d.split()[:words]) for d in docs] for q, docs in gens.items()}
         E = hyde.embed_generations(model, qids, gens, normalize=True)
         V = hyde.hyde_vectors(E, Q, n=8)
         V = V / np.linalg.norm(V, axis=1, keepdims=True)
@@ -35,6 +37,19 @@ def run_dense_hyde(model_name, folder, prefix="", out_run_dir=None):
         if out_run_dir:
             testbed.save_run(run, out_run_dir / f"{name}.json")
     return runs
+
+
+def run_bge_fusion(out_run_dir):
+    """Zening's idea from the discussion: one search per hypothetical document and one for the query, fused with RRF."""
+    model = SentenceTransformer("BAAI/bge-small-en-v1.5", device=testbed.device())
+    for name in testbed.DATASETS:
+        corpus, queries, _ = testbed.load(name)
+        ids, qids = list(corpus), list(queries)
+        D = model.encode(testbed.doc_texts(corpus), batch_size=64, normalize_embeddings=True, show_progress_bar=False, convert_to_numpy=True)
+        Q = model.encode([testbed.BGE_QUERY + queries[q] for q in qids], batch_size=64, normalize_embeddings=True, show_progress_bar=False, convert_to_numpy=True)
+        E = hyde.embed_generations(model, qids, hyde.load_generations(name), normalize=True)
+        runs = [hyde.search(Q, D, qids, ids)] + [hyde.search(E[:, j], D, qids, ids) for j in range(8)]
+        testbed.save_run(testbed.rrf(runs), out_run_dir / f"{name}.json")
 
 
 def run_dense_plain(model_name, prefix=""):
@@ -78,7 +93,30 @@ def score_contriever():
     print("wrote contriever_hyde.json")
 
 
-if __name__ == "__main__":
+def followup():
+    """After Kim's feedback: the NFCorpus prompt swap, fusion, and the first-run documents cut to 100 words.
+    Scored against bge, then against the official HyDE row (runs/, written by method.py)."""
+    bge = "BAAI/bge-small-en-v1.5"
+    run_dense_hyde(bge, "generations_web", testbed.BGE_QUERY, TMP_RUNS / "bge_nfcorpus_web", datasets=["nfcorpus"])
+    run_dense_hyde(bge, "generations", testbed.BGE_QUERY, TMP_RUNS / "bge_cut100", words=100)
+    run_bge_fusion(TMP_RUNS / "bge_fusion")
+    vs_hyde = {}
+    for folder, method in [("bge_nfcorpus_web", "HyDE + BGE-small, web-search prompt (N=8)"),
+                           ("bge_cut100", "HyDE + BGE-small, documents cut to 100 words (N=8)"),
+                           ("bge_fusion", "HyDE + BGE-small, RRF over 8 document searches and the query (N=8)")]:
+        subprocess.run([sys.executable, str(ROOT / "testbed.py"), "score", str(TMP_RUNS / folder), "--method", method,
+                        "--pair", "15-hyde", "--against", "bge", "--out", str(OUT_DIR / f"{folder}.json")], check=True)
+        for name in testbed.DATASETS:
+            if (TMP_RUNS / folder / f"{name}.json").exists():
+                _, nd, rc = testbed.score_run(json.load(open(TMP_RUNS / folder / f"{name}.json")), name)
+                _, nd_h, rc_h = testbed.score_run(json.load(open(HERE / "runs" / f"{name}.json")), name)
+                vs_hyde.setdefault(folder, {})[name] = {"ndcg10": testbed.compare(nd, nd_h), "recall100": testbed.compare(rc, rc_h)}
+    json.dump(vs_hyde, open(OUT_DIR / "followup_vs_hyde.json", "w"), indent=1)
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["followup"]:
+    followup()
+elif __name__ == "__main__":
     print("1/4 Running BGE-small + generations_plain...")
     run_dense_hyde("BAAI/bge-small-en-v1.5", "generations_plain", prefix=testbed.BGE_QUERY, out_run_dir=TMP_RUNS / "bge_plain")
     print("2/4 Running MiniLM + generations...")

@@ -12,6 +12,10 @@ Counter Argument:""",
     "nfcorpus": """Please write a medical paper passage about the topic.
 Topic: {}
 Passage:""",
+    # Prompt swap for NFCorpus, added after the first results: the paper's generic WEB_SEARCH prompt, verbatim.
+    "web": """Please write a passage to answer the question.
+Question: {}
+Passage:""",
 }
 
 # Second run, added after the first results (see reproduce.ipynb, "After the fact"): the same prompts,
