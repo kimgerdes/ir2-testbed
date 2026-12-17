@@ -36,10 +36,18 @@ def text_preprocessing(pdf_file_path: Path, converter: DocumentConverter):
     page_text = {}
 
     for item, _ in result.document.iterate_items():
-        if item.prov and hasattr(item, "text"):
-            for prov in item.prov:
-                page_no = prov.page_no
-                page_text.setdefault(page_no, []).append(item.text)
+        if not item.prov:
+            continue
+        if hasattr(item, "text") and item.text:
+            content = item.text
+        elif hasattr(item, "export_to_markdown"):
+            # Preserve Docling TableItem cell contents (TableItem has no .text attribute)
+            content = item.export_to_markdown(doc=result.document)
+        else:
+            continue
+        for prov in item.prov:
+            page_no = prov.page_no
+            page_text.setdefault(page_no, []).append(content)
 
     for page_no, texts in page_text.items():
         text_file_path = TXT_PATH / f"{paper_name}_page_{page_no:03d}.md"

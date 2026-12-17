@@ -20,4 +20,4 @@ A live query proposed on the spot by the discussants or audience, typed directly
 
 ## Fallback Recording
 
-[2-minute fallback screen recording (Google Drive)](https://drive.google.com/file/d/1ZCmnvE_bHTVUdGgAZaDiH2_cM6AO1vtY/view?usp=drive_link) *(make sure Drive sharing is set to "Anyone with the link can view")*.
+[2-minute fallback screen recording (Google Drive)](https://drive.google.com/file/d/1ZCmnvE_bHTVUdGgAZaDiH2_cM6AO1vtY/view?usp=drive_link)
